@@ -8,13 +8,26 @@ also includes a Samsung SM-J510FN office panel.
 **Project renamed:** previously `denver-tac-70051-home-assistant-base-station`.
 Denver remains a supported reference profile; its printable enclosure is specific
 to that tablet. This repository contains dashboards, configuration examples and
-guides. The separate [WallPanel Legacy Lite fork](https://github.com/kilinccagatay/wallpanel-android-legacy/tree/lite-motion-core)
+guides. The separate [WallPanel Legacy Lite fork](https://github.com/kilinccagatay/wallpanel-android-legacy/tree/master)
 contains APK and Android/root-helper sources.
 
-![Current Denver dashboard on the physical tablet](photos/panel-v2/home-meeting-tablet.png)
+## Choose a dashboard
 
-Denver Build 9 on the mounted tablet, with the current panel layout and a
-temporary meeting indicator.
+**Web Mode** is the default. Use it to update HTML, CSS and JavaScript from HoaryDash without installing a new APK. Start with the [Panel V2 guide](docs/panel-v2.md) and [office profile](docs/office-profile.md).
+
+**Native Mode (beta)** is an optional renderer in the same Android app. It draws Kotlin views directly and uses the HoaryDash proxy for Home Assistant data and actions. UI updates require the matching Denver or Samsung APK. The configured web dashboard remains available through **Ayarlar → Web panele dön**.
+
+[Native beta source](https://github.com/kilinccagatay/wallpanel-android-legacy/tree/feature/native-panels) · [Installation, local demo and rollback](https://github.com/kilinccagatay/wallpanel-android-legacy/blob/c07ba5d33e99430ff01ab3f5ad01f532830c4a46/docs/native-setup.md) · [Measurements and limitations](https://github.com/kilinccagatay/wallpanel-android-legacy/blob/c07ba5d33e99430ff01ab3f5ad01f532830c4a46/docs/native-panels.md)
+
+### Denver · Home
+
+![Denver home panel with a large clock, weather and room controls](photos/native/native-denver.png)
+
+### Samsung · Office
+
+![Samsung office panel with a sample calendar, forecast and printing progress](photos/native/native-samsung.png)
+
+Both images show the public beta on an Android emulator with synthetic data. The reference devices use earlier trial builds. Physical acceptance of the public builds is pending. The [Denver web screenshot during a meeting](photos/panel-v2/home-meeting-tablet.png) remains available for comparison.
 
 ## Device profiles
 
@@ -63,7 +76,7 @@ open issue. This is experimental software, not a fully accepted hardware release
 
 - [Panel V2 setup and entity mapping](docs/panel-v2.md)
 - [Office profile and printer/calendar/forecast guide](docs/office-profile.md)
-- [Older-hardware Android setup and tuning](https://github.com/kilinccagatay/wallpanel-android-legacy/blob/lite-motion-core/docs/legacy-hardware-guide.md)
+- [Older-hardware Android setup and tuning](docs/wallpanel-settings.md)
 - [Mac Call Indicator companion](https://github.com/kilinccagatay/mac-call-indicator)
 - [Denver enclosure on MakerWorld](https://makerworld.com/en/models/3487173-denver-tac-70051-tablet-homeassistant-base-station#profileId-3982293)
 
@@ -200,7 +213,7 @@ The YAML contains the actual layout strategy and old-browser fixes used by the r
 
 ## Root enhancements
 
-The basic dashboard does not require root. Current low-level display, power-button, kiosk, and recovery sources live in the [fork's `device-root/` directory](https://github.com/kilinccagatay/wallpanel-android-legacy/tree/lite-motion-core/device-root). This repository's [`android/`](android/README.md) files are an earlier backlight-only snapshot; do not combine them with the current APK.
+The basic dashboard does not require root. Current low-level display, power-button, kiosk, and recovery sources live in the [fork's `device-root/` directory](https://github.com/kilinccagatay/wallpanel-android-legacy/tree/master/device-root). This repository's [`android/`](android/README.md) files are an earlier backlight-only snapshot; do not combine them with the current APK.
 
 For automatic recovery from HoaryDash startup HTTP 404 errors, see the [bounded server and Denver browser recovery guide](docs/hoarydash-recovery.md).
 
